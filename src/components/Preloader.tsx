@@ -4,13 +4,14 @@ import { logo } from '@/content/site'
 import { markBooted, usePageReady } from '@/lib/boot'
 
 const EASE = [0.76, 0, 0.24, 1] as const
-const MAX_WAIT_MS = 4500 // never hold the page longer than this, even on a slow network
+const MAX_WAIT_MS = 3000 // never hold the page longer than this, even on a slow network
+const HERO_IMAGE = '/media/runner.webp' // preloaded in index.html; the hero's largest element
 const SEEN_KEY = 'mepz-preloader-seen'
 
 /**
  * Logo preloader (Motion). Brand tile with a spinning green gradient border and start-line pulse rings,
  * a progress track + counter, then a two-layer curtain (forest, then leaf) wipes up to reveal the page.
- * Waits for the page chunk + window load (capped), with a short minimum so it never just flashes.
+ * Waits for the page chunk + fonts + hero image (capped), with a short minimum so it never just flashes.
  * Repeat visits in the same tab session get a quicker pass; reduced motion gets a plain fade.
  */
 export function Preloader() {
@@ -21,14 +22,19 @@ export function Preloader() {
   const progress = useMotionValue(0)
   const pct = useTransform(progress, (v) => String(Math.round(v * 100)).padStart(3, '0'))
 
-  // Window load, or give up waiting after MAX_WAIT_MS.
+  // Wait for what the first screen needs (fonts + the hero runner image), not the full window load —
+  // that also waited on below-the-fold images and embeds and held the hero back for seconds.
+  // Gives up after MAX_WAIT_MS.
   useEffect(() => {
     if (loaded) return
-    const done = () => setLoaded(true)
-    window.addEventListener('load', done, { once: true })
+    let alive = true
+    const done = () => alive && setLoaded(true)
+    const hero = new Image()
+    hero.src = HERO_IMAGE
+    Promise.allSettled([hero.decode(), document.fonts?.ready]).then(done)
     const cap = window.setTimeout(done, MAX_WAIT_MS)
     return () => {
-      window.removeEventListener('load', done)
+      alive = false
       window.clearTimeout(cap)
     }
   }, [loaded])

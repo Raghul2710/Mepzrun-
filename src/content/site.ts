@@ -8,7 +8,8 @@ export const REGISTER_URL = 'https://reg.myraceindia.com/MRTS/mepzrun2024'
 const img = (name: string) => `/images/${name}`
 
 export const logo = {
-  sm: img('MEPZ-Run-2027_-11th-Edition-1-300x300.png'),
+  // 320px WebP (scripts/optimize-images.mjs) — PNGs stay for favicons / social cards.
+  sm: img('mepzrun-2027-logo-320.webp'),
   lg: img('MEPZ-Run-2027_-11th-Edition-1-768x768.png'),
 }
 
@@ -21,18 +22,25 @@ export const nav = [
   { label: 'Terms & Conditions', href: '/terms-conditions/', id: 'terms' },
 ] as const
 
-/** Hero carousel (2027 campaign artwork — first slider on the live home page). */
+/**
+ * Hero carousel (2027 campaign artwork — first slider on the live home page).
+ * WebP versions of the original WhatsApp JPEGs (scripts/optimize-images.mjs): `src` 1600w for the popup,
+ * `card` 800w for the small hero card.
+ */
 export const heroSlides = [
   {
-    src: img('WhatsApp-Image-2026-11-12-at-12.29.00-PM.jpeg'),
+    src: img('hero/slide-1.webp'),
+    card: img('hero/slide-1-800.webp'),
     alt: 'MEPZ Run 2027, 11th Edition — Beat Your Best at MEPZ Run 2027! #GetFitTheGreenWay | Big Rewards, Greater Health. Claim Your Spot Today',
   },
   {
-    src: img('WhatsApp-Image-2026-11-12-at-12.28.59-PM-1.jpeg'),
+    src: img('hero/slide-2.webp'),
+    card: img('hero/slide-2-800.webp'),
     alt: 'MEPZ Run 2027, 11th Edition — Run Green, Live Clean. Join Chennai’s premiere eco-marathon at MEPZ. Register Now. 5KM • 10KM • Half Marathon',
   },
   {
-    src: img('WhatsApp-Image-2026-11-12-at-12.28.59-PM.jpeg'),
+    src: img('hero/slide-3.webp'),
+    card: img('hero/slide-3-800.webp'),
     alt: 'MEPZ Run 2027, 11th Edition — Be Rewarded. MEPZ Run 2027 is back—Bigger, Greener, Faster. Register Now',
   },
 ]

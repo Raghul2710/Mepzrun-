@@ -345,7 +345,9 @@ export function Hero() {
             <AnimatePresence initial={false} mode="popLayout">
               <motion.img
                 key={heroSlides[index].src}
-                src={heroSlides[index].src}
+                src={heroSlides[index].card}
+                srcSet={`${heroSlides[index].card} 800w, ${heroSlides[index].src} 1600w`}
+                sizes="(min-width: 1280px) 364px, (min-width: 1024px) 324px, 92vw"
                 alt={heroSlides[index].alt}
                 initial={{ opacity: 0, scale: 1.06 }}
                 animate={{ opacity: 1, scale: 1 }}

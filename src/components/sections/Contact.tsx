@@ -110,7 +110,9 @@ export function Contact() {
             <div className={`${glass} relative overflow-hidden rounded-[var(--radius-card)] p-2 sm:p-3`}>
               <BorderBeam colorFrom="#7ed348" colorTo="#f5a524" duration={10} size={160} borderWidth={1.5} className="motion-reduce:hidden" />
               {/* Zoho form in dark mode: invert + hue-rotate keeps hues; screen blend lets the glass show through */}
+              {/* Lazy: the Zoho form pulls ~285 KB of scripts, so it loads only as Contact nears the viewport. */}
               <iframe
+                loading="lazy"
                 aria-label="Mepzrun"
                 title="Mepzrun"
                 src={contact.formSrc}

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, LayoutGroup, motion, useMotionValueEvent, useScroll } from 'motion/react'
 import { Menu, X } from 'lucide-react'
 import { logo, nav } from '@/content/site'
@@ -6,11 +6,14 @@ import { RegisterButton } from '@/components/RegisterButton'
 import { cn } from '@/lib/utils'
 
 const EASE = [0.22, 1, 0.36, 1] as const
+const DESKTOP_MQ = '(min-width: 1024px)'
+const HIDE_AFTER = 80 // px scrolled down before the mobile header slides away
+const SHOW_AFTER = 40 // px scrolled up before it comes back
 
 /**
  * Sticky navigation.
  * - Hover/active pill: Motion shared layout animation (recipe: motion-examples-react-shared-layout-animation).
- * - Compact + hide-on-scroll-down header: Motion useScroll/useMotionValueEvent (recipe: motion-examples-react-scroll-hide-header).
+ * - Compact header; hide-on-scroll-down on mobile only, with a distance threshold: Motion useScroll/useMotionValueEvent.
  * - Mobile sheet: Motion AnimatePresence with staggered links.
  */
 export function Navbar({ page = 'home' }: { page?: 'home' | 'terms' }) {
@@ -21,11 +24,30 @@ export function Navbar({ page = 'home' }: { page?: 'home' | 'terms' }) {
   const [hovered, setHovered] = useState<string | null>(null)
   const [active, setActive] = useState<string>(page === 'terms' ? 'terms' : 'top')
 
+  // Desktop: the header always stays put (hide-on-scroll made it bob up and down with small or
+  // pinned-section scrolls). Mobile: it slides away only after a deliberate scroll in one direction.
+  const [desktop, setDesktop] = useState(() => typeof window !== 'undefined' && window.matchMedia(DESKTOP_MQ).matches)
+  useEffect(() => {
+    const mq = window.matchMedia(DESKTOP_MQ)
+    const onChange = () => setDesktop(mq.matches)
+    mq.addEventListener('change', onChange)
+    return () => mq.removeEventListener('change', onChange)
+  }, [])
+  const travel = useRef(0) // distance scrolled in the current direction
+
   useMotionValueEvent(scrollY, 'change', (y) => {
     const prev = scrollY.getPrevious() ?? 0
+    const delta = y - prev
     setScrolled(y > 24)
-    setHidden(y > 640 && y > prev + 4 && !open)
-    if (y < prev - 4) setHidden(false)
+    if (desktop || open || y < 640) {
+      travel.current = 0
+      setHidden(false)
+      return
+    }
+    // Reset the running distance whenever the direction flips.
+    travel.current = Math.sign(delta) === Math.sign(travel.current) ? travel.current + delta : delta
+    if (travel.current > HIDE_AFTER) setHidden(true)
+    else if (travel.current < -SHOW_AFTER) setHidden(false)
   })
 
   // Scroll-spy for in-page anchors on the home page.

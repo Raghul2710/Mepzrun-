@@ -208,7 +208,7 @@ export function Hero() {
             <motion.div
               initial={reduce ? false : { x: '-45vw', opacity: 0, filter: 'blur(14px)' }}
               animate={{ x: 0, opacity: 1, filter: 'blur(0px)' }}
-              transition={{ duration: 1.25, ease: EASE, delay: 0.35 }}
+              transition={{ duration: 1.1, ease: EASE, delay: 0.15 }}
               className="relative h-full"
               style={{ aspectRatio: `${RUNNER.w} / ${RUNNER.h}` }}
             >

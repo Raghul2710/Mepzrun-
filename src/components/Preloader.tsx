@@ -54,7 +54,8 @@ export function Preloader() {
   const [warmed, setWarmed] = useState(false)
   useEffect(() => {
     const seen = sessionStorage.getItem(SEEN_KEY) === '1'
-    const min = reduce ? 0.35 : seen ? 0.7 : 1.5
+    // Kept short: the loader sits in front of the hero, so every 100ms here delays the page's main paint.
+    const min = reduce ? 0.3 : seen ? 0.45 : 0.8
     const c = animate(progress, 0.85, { duration: min, ease: [0.22, 1, 0.36, 1] })
     c.then(() => setWarmed(true))
     return () => c.stop()
@@ -62,31 +63,31 @@ export function Preloader() {
 
   useEffect(() => {
     if (!warmed || !pageReady || !loaded) return
-    const c = animate(progress, 1, { duration: reduce ? 0.15 : 0.4, ease: 'easeOut' })
+    const c = animate(progress, 1, { duration: reduce ? 0.15 : 0.25, ease: 'easeOut' })
     c.then(() => {
       sessionStorage.setItem(SEEN_KEY, '1')
       window.setTimeout(() => {
         markBooted()
         setShow(false)
-      }, reduce ? 0 : 220)
+      }, reduce ? 0 : 80)
     })
     return () => c.stop()
   }, [warmed, pageReady, loaded, progress, reduce])
 
   const curtain = reduce
     ? { opacity: 0, transition: { duration: 0.35 } }
-    : { clipPath: 'inset(0% 0% 100% 0%)', transition: { duration: 0.95, ease: EASE } }
+    : { clipPath: 'inset(0% 0% 100% 0%)', transition: { duration: 0.7, ease: EASE } }
 
   return (
     <AnimatePresence>
       {show && (
-        <motion.div key="preloader" className="pointer-events-auto fixed inset-0 z-[100]" exit={{ opacity: 1, transition: { duration: reduce ? 0.35 : 1.1 } }}>
+        <motion.div key="preloader" className="pointer-events-auto fixed inset-0 z-[100]" exit={{ opacity: 1, transition: { duration: reduce ? 0.35 : 0.85 } }}>
           {/* trailing leaf layer: shows as a green sweep behind the forest curtain */}
           <motion.div
             aria-hidden
             className="absolute inset-0 bg-leaf"
             initial={{ clipPath: 'inset(0% 0% 0% 0%)' }}
-            exit={reduce ? { opacity: 0, transition: { duration: 0.35 } } : { clipPath: 'inset(0% 0% 100% 0%)', transition: { duration: 0.95, ease: EASE, delay: 0.14 } }}
+            exit={reduce ? { opacity: 0, transition: { duration: 0.35 } } : { clipPath: 'inset(0% 0% 100% 0%)', transition: { duration: 0.7, ease: EASE, delay: 0.1 } }}
           />
           <motion.div
             role="status"

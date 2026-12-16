@@ -401,9 +401,13 @@ export function Hero() {
                 </button>
               ))}
             </div>
-            <p className="font-mono text-[0.7rem] tracking-widest text-white/50">
-              {String(index + 1).padStart(2, '0')} / {String(heroSlides.length).padStart(2, '0')}
-            </p>
+            <div className="flex items-center gap-3">
+              <p className="font-mono text-[0.7rem] tracking-widest text-white/50">
+                {String(index + 1).padStart(2, '0')} / {String(heroSlides.length).padStart(2, '0')}
+              </p>
+              {/* The banner's own "Register Now" is part of the artwork, so link it for real here */}
+              <RegisterButton size="sm" tone="leaf" className="px-4 py-1.5 text-xs" />
+            </div>
           </div>
         </motion.div>
       </motion.div>
@@ -475,6 +479,7 @@ export function Hero() {
         onIndex={setIndex}
         onClose={() => setViewer(false)}
         label="MEPZ Run 2027 campaign"
+        action={<RegisterButton size="sm" tone="leaf" />}
       />
     </section>
   )

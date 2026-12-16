@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { ChevronLeft, ChevronRight, X } from 'lucide-react'
@@ -21,7 +21,10 @@ export function Lightbox({
   onClose,
   label,
   frameClassName,
+  action,
 }: {
+  /** Optional call to action shown under the image (e.g. a Register link). */
+  action?: ReactNode
   images: Img[]
   index: number
   open: boolean
@@ -57,7 +60,7 @@ export function Lightbox({
       else if (e.key === 'ArrowLeft' && count > 1) onIndex((index - 1 + count) % count)
       else if (e.key === 'Tab') {
         // keep focus inside the popup
-        const nodes = [...document.querySelectorAll<HTMLElement>('[data-lightbox] button')]
+        const nodes = [...document.querySelectorAll<HTMLElement>('[data-lightbox] button, [data-lightbox] a[href]')]
         if (!nodes.length) return
         const first = nodes[0]
         const last = nodes[nodes.length - 1]
@@ -118,10 +121,11 @@ export function Lightbox({
               </AnimatePresence>
             </div>
 
-            <figcaption className="mt-4 flex items-center justify-between gap-4">
+            <figcaption className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
               <p className="font-mono text-xs tracking-widest text-white/60" aria-live="polite">
                 {String(index + 1).padStart(2, '0')} / {String(count).padStart(2, '0')}
               </p>
+              {action}
               {count > 1 && (
                 <div className="flex items-center gap-2">
                   {images.map((im, i) => (

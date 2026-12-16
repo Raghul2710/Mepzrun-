@@ -20,6 +20,7 @@ export function Lightbox({
   onIndex,
   onClose,
   label,
+  frameClassName,
 }: {
   images: Img[]
   index: number
@@ -27,6 +28,8 @@ export function Lightbox({
   onIndex: (i: number) => void
   onClose: () => void
   label: string
+  /** Overrides the image frame's aspect ratio / background (defaults suit the wide campaign banners). */
+  frameClassName?: string
 }) {
   const reduce = useReducedMotion()
   const closeRef = useRef<HTMLButtonElement>(null)
@@ -99,7 +102,7 @@ export function Lightbox({
             exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.94, y: 12 }}
             transition={reduce ? { duration: 0.2 } : { type: 'spring', stiffness: 260, damping: 28 }}
           >
-            <div className="relative aspect-[1600/724] overflow-hidden rounded-2xl bg-white shadow-[0_40px_120px_-30px_rgba(0,0,0,0.9)] ring-1 ring-white/15 sm:rounded-3xl">
+            <div className={cn('relative aspect-[1600/724] overflow-hidden rounded-2xl bg-white shadow-[0_40px_120px_-30px_rgba(0,0,0,0.9)] ring-1 ring-white/15 sm:rounded-3xl', frameClassName)}>
               <AnimatePresence initial={false} mode="popLayout">
                 <motion.img
                   key={images[index].src}

@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import AccordionGallery from '@/components/AccordionGallery'
+import { EditionArchive } from '@/components/EditionArchive'
 import { SectionHeading } from '@/components/SectionHeading'
 import { Reveal } from '@/components/Reveal'
 import { Marquee } from '@/components/ui/marquee'
@@ -163,6 +164,9 @@ export function Memories() {
             />
           )}
         </Reveal>
+
+        {/* Photos from every edition, supplied by the organisers */}
+        <EditionArchive />
       </div>
 
       {/* Campaign archive (second slider on the original home page) */}

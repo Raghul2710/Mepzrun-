@@ -1,4 +1,5 @@
-import { useReducedMotion } from 'motion/react'
+import { useEffect, useRef, useState } from 'react'
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { SectionHeading } from '@/components/SectionHeading'
 import { Reveal } from '@/components/Reveal'
 import { InfiniteSlider } from '@/components/ui/infinite-slider'
@@ -10,7 +11,7 @@ import { useTone } from '@/theme'
 
 /** Medal colour per tier for the small marker beside each tier name. */
 const MEDAL: Record<string, string> = {
-  title: 'bg-leaf-500 shadow-[0_0_12px_rgba(93,184,46,0.6)]',
+  title: 'bg-leaf shadow-[0_0_12px_rgba(93,184,46,0.6)]',
   gold: 'bg-[#d9a929] shadow-[0_0_12px_rgba(217,169,41,0.55)]',
   silver: 'bg-[#aeb7c0] shadow-[0_0_12px_rgba(174,183,192,0.55)]',
   bronze: 'bg-[#c2773a] shadow-[0_0_12px_rgba(194,119,58,0.5)]',
@@ -25,6 +26,8 @@ const TIER_LABEL: Record<string, string> = {
   bronze: 'Bronze Sponsor',
   associate: 'Associate Sponsor',
 }
+
+const FILTERS = [{ id: 'all', label: 'All' }, ...sponsorTiers.map((t) => ({ id: t.id, label: TIER_LABEL[t.id] }))]
 
 const logos = sponsorTiers.flatMap((tier) => tier.logos.map((l) => ({ ...l, tier: tier.id })))
 
@@ -60,6 +63,17 @@ function Card({ logo }: { logo: (typeof logos)[number] }) {
 export function Sponsors() {
   const { t } = useTone()
   const reduce = useReducedMotion()
+  const [filter, setFilter] = useState('all')
+  const shown = filter === 'all' ? logos : logos.filter((l) => l.tier === filter)
+  const strip = useRef<HTMLDivElement>(null)
+
+  // Phones: keep the selected tab in view in the scrolling tab row without moving the page.
+  useEffect(() => {
+    const el = strip.current
+    const tab = el?.querySelector<HTMLElement>('[aria-selected="true"]')
+    if (!el || !tab || el.scrollWidth <= el.clientWidth) return
+    el.scrollTo({ left: tab.offsetLeft - (el.clientWidth - tab.offsetWidth) / 2, behavior: reduce ? 'auto' : 'smooth' })
+  }, [filter, reduce])
 
   return (
     <section id="sponsors" aria-labelledby="sponsors-title" className={t('section-y relative isolate overflow-hidden bg-white text-forest-950', 'section-y relative isolate overflow-hidden bg-forest-950 text-white')}>
@@ -76,27 +90,82 @@ export function Sponsors() {
         </Reveal>
       </div>
 
-      {reduce ? (
-        <ul className="container-x mt-14 flex flex-wrap justify-center gap-5">
-          {logos.map((l) => (
-            <li key={l.src}>
-              <Card logo={l} />
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <Reveal delay={0.15} className="relative mt-14 sm:mt-16">
-          <InfiniteSlider gap={24} speed={45} speedOnHover={12} className="-my-10 py-16">
-            {logos.map((l) => (
-              <Card key={l.src} logo={l} />
-            ))}
-          </InfiniteSlider>
-          <ProgressiveBlur className="pointer-events-none absolute top-0 left-0 h-full w-16 sm:w-48" direction="left" blurIntensity={1} />
-          <ProgressiveBlur className="pointer-events-none absolute top-0 right-0 h-full w-16 sm:w-48" direction="right" blurIntensity={1} />
-          <div aria-hidden className={t('pointer-events-none absolute inset-y-0 left-0 w-10 bg-gradient-to-r from-white sm:w-24', 'pointer-events-none absolute inset-y-0 left-0 w-10 bg-gradient-to-r from-forest-950 sm:w-24')} />
-          <div aria-hidden className={t('pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-white sm:w-24', 'pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-forest-950 sm:w-24')} />
-        </Reveal>
-      )}
+      {/* Tier filter */}
+      <Reveal delay={0.12} className="mt-12 sm:mt-14">
+        <div
+          ref={strip}
+          role="tablist"
+          aria-label="Filter sponsors by tier"
+          className="relative flex gap-2 overflow-x-auto px-5 pb-2 [scrollbar-width:none] sm:flex-wrap sm:justify-center sm:px-8 [&::-webkit-scrollbar]:hidden"
+        >
+          {FILTERS.map((f) => {
+            const on = f.id === filter
+            const count = f.id === 'all' ? logos.length : logos.filter((l) => l.tier === f.id).length
+            return (
+              <button
+                key={f.id}
+                type="button"
+                role="tab"
+                id={`sponsor-tab-${f.id}`}
+                aria-selected={on}
+                aria-controls="sponsor-panel"
+                onClick={() => setFilter(f.id)}
+                className={cn(
+                  'relative flex shrink-0 items-center gap-2 rounded-full border px-4 py-2.5 text-sm font-semibold whitespace-nowrap transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-leaf-500',
+                  on
+                    ? 'border-transparent text-white'
+                    : t('border-forest-950/12 bg-white text-forest-950/75 hover:border-leaf-600/40 hover:text-forest-950', 'border-white/15 bg-white/5 text-white/80 hover:border-leaf-400/50 hover:text-white'),
+                )}
+              >
+                {on && (
+                  <motion.span
+                    layoutId="sponsor-pill"
+                    aria-hidden
+                    className="absolute inset-0 rounded-full bg-forest-900 ring-1 ring-leaf-400/40"
+                    transition={reduce ? { duration: 0 } : { type: 'spring', stiffness: 420, damping: 34 }}
+                  />
+                )}
+                {f.id !== 'all' && <span aria-hidden className={cn('relative size-2 rounded-full', MEDAL[f.id])} />}
+                <span className="relative">{f.label}</span>
+                <span className={cn('relative font-mono text-xs', on ? 'text-white/60' : 'opacity-50')}>{count}</span>
+              </button>
+            )
+          })}
+        </div>
+      </Reveal>
+
+      <div id="sponsor-panel" role="tabpanel" aria-labelledby={`sponsor-tab-${filter}`} className="relative mt-8 sm:mt-10">
+        <AnimatePresence mode="wait" initial={false}>
+          {filter === 'all' && !reduce ? (
+            <motion.div key="all" className="relative" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.3 }}>
+              <InfiniteSlider gap={24} speed={45} speedOnHover={12} className="-my-10 py-16">
+                {logos.map((l) => (
+                  <Card key={l.src} logo={l} />
+                ))}
+              </InfiniteSlider>
+              <ProgressiveBlur className="pointer-events-none absolute top-0 left-0 h-full w-16 sm:w-48" direction="left" blurIntensity={1} />
+              <ProgressiveBlur className="pointer-events-none absolute top-0 right-0 h-full w-16 sm:w-48" direction="right" blurIntensity={1} />
+              <div aria-hidden className={t('pointer-events-none absolute inset-y-0 left-0 w-10 bg-gradient-to-r from-white sm:w-24', 'pointer-events-none absolute inset-y-0 left-0 w-10 bg-gradient-to-r from-forest-950 sm:w-24')} />
+              <div aria-hidden className={t('pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-white sm:w-24', 'pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-forest-950 sm:w-24')} />
+            </motion.div>
+          ) : (
+            <motion.ul
+              key={filter}
+              className="container-x flex flex-wrap justify-center gap-5 py-6"
+              initial="hidden"
+              animate="show"
+              exit="hidden"
+              variants={{ hidden: { opacity: 0 }, show: { opacity: 1, transition: { staggerChildren: reduce ? 0 : 0.06 } } }}
+            >
+              {shown.map((l) => (
+                <motion.li key={l.src} variants={{ hidden: { opacity: 0, y: reduce ? 0 : 16 }, show: { opacity: 1, y: 0, transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] } } }}>
+                  <Card logo={l} />
+                </motion.li>
+              ))}
+            </motion.ul>
+          )}
+        </AnimatePresence>
+      </div>
     </section>
   )
 }

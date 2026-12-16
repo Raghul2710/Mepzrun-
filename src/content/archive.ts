@@ -121,7 +121,7 @@ export type SponsorTier = { id: string; label: string; logos: { src: string; nam
 
 /** Tier names follow the organisers' folder names. */
 export const sponsorTiers: SponsorTier[] = [
-  { id: 'title', label: 'Title Sponsor', logos: [{ src: img('sponsors/rela.webp'), name: 'Rela Hospital & Rela Women and Children’s Hospital', w: 228, h: 60 }] },
+  { id: 'title', label: 'Title Sponsor', logos: [{ src: img('sponsors/rela.webp'), name: 'Rela Hospital & Rela Women and Children’s Hospital', w: 1007, h: 261 }] },
   { id: 'gold', label: 'Gold Sponsor', logos: [{ src: img('sponsors/igarashi.webp'), name: 'Igarashi Motors India Ltd.', w: 640, h: 179 }] },
   {
     id: 'silver',

@@ -44,13 +44,13 @@ function Card({ logo }: { logo: (typeof logos)[number] }) {
         wide ? 'w-[19rem] sm:w-[26rem]' : 'w-[15rem] sm:w-[18rem]',
       )}
     >
-      <figcaption className="flex items-center justify-center gap-2 border-b border-forest-950/8 px-4 py-2.5 font-mono text-[0.65rem] font-semibold tracking-[0.2em] text-forest-950/65 uppercase">
-        <span aria-hidden className={cn('size-2 rounded-full', MEDAL[logo.tier])} />
-        {TIER_LABEL[logo.tier]}
-      </figcaption>
       <div className="flex h-28 items-center justify-center p-5 sm:h-32 sm:p-6">
         <img src={logo.src} alt={logo.name} width={logo.w} height={logo.h} loading="lazy" decoding="async" className="h-full w-full object-contain" />
       </div>
+      <figcaption className="flex items-center justify-center gap-2 border-t border-forest-950/8 px-4 py-2.5 font-mono text-[0.65rem] font-semibold tracking-[0.2em] text-forest-950/65 uppercase">
+        <span aria-hidden className={cn('size-2 rounded-full', MEDAL[logo.tier])} />
+        {TIER_LABEL[logo.tier]}
+      </figcaption>
     </figure>
   )
 }

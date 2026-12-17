@@ -33,7 +33,6 @@ const logos = sponsorTiers.flatMap((tier) => tier.logos.map((l) => ({ ...l, tier
 
 function Card({ logo }: { logo: (typeof logos)[number] }) {
   const { t } = useTone()
-  const wide = logo.tier === 'title' // the two-logo Rela lockup needs more room
   return (
     <figure
       className={cn(
@@ -41,7 +40,7 @@ function Card({ logo }: { logo: (typeof logos)[number] }) {
           'group flex shrink-0 flex-col overflow-hidden rounded-[1.25rem] bg-white shadow-[0_14px_34px_-22px_rgba(3,16,10,0.3)] ring-1 ring-forest-950/10 transition-[transform,box-shadow] duration-500 ease-out hover:-translate-y-1 hover:shadow-[0_22px_44px_-22px_rgba(63,149,27,0.35)] hover:ring-leaf-600/30 motion-reduce:hover:translate-y-0',
           'group flex shrink-0 flex-col overflow-hidden rounded-[1.25rem] bg-white shadow-[0_14px_34px_-22px_rgba(0,0,0,0.8)] ring-1 ring-white/10 transition-[transform,box-shadow] duration-500 ease-out hover:-translate-y-1 hover:shadow-[0_22px_44px_-22px_rgba(93,184,46,0.35)] motion-reduce:hover:translate-y-0',
         ),
-        wide ? 'w-[19rem] sm:w-[26rem]' : 'w-[15rem] sm:w-[18rem]',
+        'w-[15rem] sm:w-[18rem]',
       )}
     >
       <div className="flex h-28 items-center justify-center p-5 sm:h-32 sm:p-6">

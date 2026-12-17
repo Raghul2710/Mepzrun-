@@ -121,14 +121,23 @@ export type SponsorTier = { id: string; label: string; logos: { src: string; nam
 
 /** Tier names follow the organisers' folder names. */
 export const sponsorTiers: SponsorTier[] = [
-  { id: 'title', label: 'Title Sponsor', logos: [{ src: img('sponsors/rela.webp'), name: 'Rela Hospital & Rela Women and Children’s Hospital', w: 1007, h: 261 }] },
-  { id: 'gold', label: 'Gold Sponsor', logos: [{ src: img('sponsors/igarashi.webp'), name: 'Igarashi Motors India Ltd.', w: 640, h: 179 }] },
+  { id: 'title', label: 'Title Sponsor', logos: [{ src: img('sponsors/rela.webp'), name: 'Rela Hospital', w: 700, h: 360 }] },
+  {
+    id: 'gold',
+    label: 'Gold Sponsors',
+    logos: [
+      { src: img('sponsors/igarashi.webp'), name: 'Igarashi Motors India Ltd.', w: 640, h: 179 },
+      { src: img('sponsors/e-con.webp'), name: 'e-con Systems', w: 640, h: 181 },
+      { src: img('sponsors/mepz.webp'), name: 'MEPZ Special Economic Zone', w: 209, h: 124 },
+    ],
+  },
   {
     id: 'silver',
     label: 'Silver Sponsors',
     logos: [
       { src: img('sponsors/tvs-scs.webp'), name: 'TVS Supply Chain Solutions', w: 640, h: 267 },
       { src: img('sponsors/pmi.webp'), name: 'PMI — Penn Aero, PMI Global Technologies', w: 395, h: 63 },
+      { src: img('sponsors/gislen.webp'), name: 'Gislen Software', w: 431, h: 166 },
     ],
   },
   {
@@ -149,6 +158,7 @@ export const sponsorTiers: SponsorTier[] = [
       { src: img('sponsors/mainetti.webp'), name: 'Mainetti', w: 640, h: 113 },
       { src: img('sponsors/violin.webp'), name: 'Violin Technologies', w: 538, h: 320 },
       { src: img('sponsors/zen-linen.webp'), name: 'Zen Linen', w: 640, h: 224 },
+      { src: img('sponsors/ideal.webp'), name: 'Ideal Fastener India Pvt Ltd', w: 320, h: 320 },
     ],
   },
 ]

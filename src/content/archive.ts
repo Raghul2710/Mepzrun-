@@ -136,7 +136,7 @@ export const sponsorTiers: SponsorTier[] = [
     label: 'Silver Sponsors',
     logos: [
       { src: img('sponsors/tvs-scs.webp'), name: 'TVS Supply Chain Solutions', w: 640, h: 267 },
-      { src: img('sponsors/pmi.webp'), name: 'PMI — Penn Aero, PMI Global Technologies', w: 395, h: 63 },
+      { src: img('sponsors/pmi-penn-aero.webp'), name: 'PMI, Penn Aero', w: 221, h: 61 },
       { src: img('sponsors/gislen.webp'), name: 'Gislen Software', w: 431, h: 166 },
     ],
   },

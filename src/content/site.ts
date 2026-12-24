@@ -101,8 +101,8 @@ export const prizes: { id: string; label: string; short: string; rows: PrizeRow[
     rows: [
       { category: 'Female 18Y – 44Y', first: 25000, second: 20000, third: 15000 },
       { category: 'Male 18Y – 44Y', first: 25000, second: 20000, third: 15000 },
-      { category: 'Female 45Y – 59Y Above', first: 20000, second: 15000, third: 10000 },
-      { category: 'Male 45Y – 60Y Above', first: 20000, second: 15000, third: 10000 },
+      { category: 'Female 45Y – 59Y', first: 20000, second: 15000, third: 10000 },
+      { category: 'Male 45Y – 59Y', first: 20000, second: 15000, third: 10000 },
       { category: 'Female 60+ Above', first: 20000, second: 15000, third: 10000 },
       { category: 'Male 60+ Above', first: 20000, second: 15000, third: 10000 },
     ],
@@ -114,8 +114,8 @@ export const prizes: { id: string; label: string; short: string; rows: PrizeRow[
     rows: [
       { category: 'Female 18Y – 44Y', first: 15000, second: 10000, third: 7500 },
       { category: 'Male 18Y – 44Y', first: 15000, second: 10000, third: 7500 },
-      { category: 'Female 45Y – 59Y Above', first: 10000, second: 7500, third: 5000 },
-      { category: 'Male 45Y – 60Y Above', first: 10000, second: 7500, third: 5000 },
+      { category: 'Female 45Y – 59Y', first: 10000, second: 7500, third: 5000 },
+      { category: 'Male 45Y – 59Y', first: 10000, second: 7500, third: 5000 },
       { category: 'Female 60+ Above', first: 10000, second: 7500, third: 5000 },
       { category: 'Male 60+ Above', first: 10000, second: 7500, third: 5000 },
     ],
@@ -127,8 +127,8 @@ export const prizes: { id: string; label: string; short: string; rows: PrizeRow[
     rows: [
       { category: 'Female 6Y – 44Y', first: 7500, second: 5000, third: 3000 },
       { category: 'Male 6Y – 44Y', first: 7500, second: 5000, third: 3000 },
-      { category: 'Female 45Y – 59Y Above', first: 5000, second: 3000, third: 2000 },
-      { category: 'Male 45Y – 60Y Above', first: 5000, second: 3000, third: 2000 },
+      { category: 'Female 45Y – 59Y', first: 5000, second: 3000, third: 2000 },
+      { category: 'Male 45Y – 59Y', first: 5000, second: 3000, third: 2000 },
       { category: 'Female 60+ Above', first: 5000, second: 3000, third: 2000 },
       { category: 'Male 60+ Above', first: 5000, second: 3000, third: 2000 },
     ],

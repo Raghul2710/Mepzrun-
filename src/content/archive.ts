@@ -147,6 +147,7 @@ export const sponsorTiers: SponsorTier[] = [
       { src: img('sponsors/syrma-sgs.webp'), name: 'Syrma SGS', w: 483, h: 138 },
       { src: img('sponsors/hexagon-nutrition.webp'), name: 'Hexagon Nutrition', w: 357, h: 100 },
       { src: img('sponsors/swms.webp'), name: 'SWMS', w: 526, h: 140 },
+      { src: img('sponsors/axplora.webp'), name: 'Axplora (PharmaZell)', w: 640, h: 208 },
     ],
   },
   {
